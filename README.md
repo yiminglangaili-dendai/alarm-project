@@ -31,3 +31,15 @@ Expected output:
 The tests cover three cases: consecutive exceedances trigger
 the alarm, a normal reading resets the counter, and an
 out-of-range reading is rejected before counting restarts.
+
+## Debugging with GDB
+
+Build with debug symbols and trace the counter:
+
+    g++ -std=c++17 -g -O0 -o alarm main.cpp
+    gdb ./alarm
+    (gdb) break AlarmDetector::update
+    (gdb) run
+    (gdb) display reading
+    (gdb) display count_
+    (gdb) continue
